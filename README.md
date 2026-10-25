@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".assets/bsnesX.png" alt="bsnesX" width="320">
+</p>
+
 # bsnesX
 
 bsnesX is a Windows fork of [bsnes](https://github.com/bsnes-emu/bsnes) with Miracle Piano support and quality-of-life changes.
