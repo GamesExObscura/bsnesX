@@ -140,6 +140,7 @@ auto Settings::process(bool load) -> void {
   bind(boolean, "General/StatusBar",         general.statusBar);
   bind(boolean, "General/ScreenSaver",       general.screenSaver);
   bind(boolean, "General/ToolTips",          general.toolTips);
+  bind(boolean, "General/CheckForUpdates",   general.checkForUpdates);
   bind(boolean, "General/Crashed",           general.crashed);
   bind(boolean, "General/NativeFileDialogs", general.nativeFileDialogs);
 

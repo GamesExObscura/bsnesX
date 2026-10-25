@@ -48,7 +48,7 @@ try {
   $libraries = @('-lkernel32','-luser32','-lgdi32','-ladvapi32','-lole32',
     '-lcomctl32','-lcomdlg32','-luxtheme','-lmsimg32','-lshlwapi','-ldwmapi',
     '-ld3d9','-lddraw','-lopengl32','-ldsound','-luuid','-lavrt','-lwinmm',
-    '-ldinput8','-ldxguid','-lws2_32','-lshell32','-lpthread')
+    '-ldinput8','-ldxguid','-lws2_32','-lshell32','-lwinhttp','-lpthread')
   & $compiler -o out/bsnesX.exe @objects -fopenmp -mthreads -static -static-libgcc -static-libstdc++ -mwindows @libraries
   if($LASTEXITCODE -ne 0) { throw 'Link failed' }
   Write-Host 'Build succeeded: bsnes/out/bsnesX.exe'

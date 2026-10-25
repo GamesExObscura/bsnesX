@@ -144,6 +144,7 @@ struct Settings : Markup::Node {
     bool statusBar = true;
     bool screenSaver = false;
     bool toolTips = true;
+    bool checkForUpdates = true;
     bool crashed = false;
     bool nativeFileDialogs = false;
   } general;

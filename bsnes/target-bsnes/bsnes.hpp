@@ -20,6 +20,7 @@ extern unique_pointer<Emulator::Interface> emulator;
 #include <nall/encode/zip.hpp>
 #include <nall/hash/crc16.hpp>
 
+#include "update/update.hpp"
 #include "program/program.hpp"
 #include "input/input.hpp"
 #include "miracle/miracle.hpp"

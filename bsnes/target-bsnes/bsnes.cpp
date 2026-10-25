@@ -18,6 +18,16 @@ auto locate(string name) -> string {
 
 #include <nall/main.hpp>
 auto nall::main(Arguments arguments) -> void {
+  //bsnesX.exe -v: print the version and leave before anything is created or read
+  #if defined(PLATFORM_WINDOWS)
+  for(auto argument : arguments) {
+    if(Update::isVersionFlag(argument)) {
+      Update::printVersion();
+      TerminateProcess(GetCurrentProcess(), 0);  //nothing exists yet to shut down, and static destructors must not run
+    }
+  }
+  #endif
+
   settings.location = locate("settings.bml");
 
   for(auto argument : arguments) {
@@ -50,6 +60,7 @@ auto nall::main(Arguments arguments) -> void {
   Instances::toolsWindow.construct();
   emulator = new SuperFamicom::Interface;
   program.create();
+  presentation.checkForUpdates(false);
 
   Application::run();
   Instances::presentation.destruct();

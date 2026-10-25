@@ -204,6 +204,19 @@ auto Presentation::create() -> void {
     .show();
   });
 
+  checkUpdates.setText({tr("Check for Updates"), " ..."}).onActivate([&] { checkForUpdates(true); });
+  checkUpdatesAtStartup.setText(tr("Check for Updates at Startup")).setChecked(settings.general.checkForUpdates).onToggle([&] {
+    settings.general.checkForUpdates = checkUpdatesAtStartup.checked();
+  });
+  updateTimer.setInterval(250).setEnabled(false).onActivate([&] {
+    #if defined(PLATFORM_WINDOWS)
+    if(!Update::done) return;
+    updateTimer.setEnabled(false);
+    Update::running = false;
+    showUpdateResult(updateAsked);
+    #endif
+  });
+
   viewport.setFocusable(false);  //true would also capture Alt, which breaks keyboard menu navigation
   viewport.setDroppable();
   viewport.onDrop([&](auto locations) { onDrop(locations); });
@@ -574,4 +587,36 @@ auto Presentation::updateShaders() -> void {
       item.setChecked();
     }
   }
+}
+
+//Asks on a thread of its own, so a slow or absent network never holds up the
+//window; the timer above shows the answer once it is in.
+auto Presentation::checkForUpdates(bool asked) -> void {
+  #if defined(PLATFORM_WINDOWS)
+  if(!asked && !settings.general.checkForUpdates) return;
+  if(!Update::start()) return;
+  updateAsked = asked;
+  updateTimer.setEnabled(true);
+  #endif
+}
+
+auto Presentation::showUpdateResult(bool asked) -> void {
+  #if defined(PLATFORM_WINDOWS)
+  string running = {"v", Update::Version};
+  if(Update::latest.empty()) {
+    if(asked) MessageDialog("bsnesX couldn't reach GitHub to check for a new version. Check your internet connection and try again.").setTitle("bsnesX").setAlignment(*this).error();
+    return;
+  }
+  if(Update::parse(Update::latest) <= Update::parse(Update::Version)) {
+    if(asked) MessageDialog({"You have the latest version of bsnesX (", running, ")."}).setTitle("bsnesX").setAlignment(*this).information();
+    return;
+  }
+  //The startup check never interrupts a game: with one loaded (or while
+  //fullscreen) it stays quiet and the next start asks again.
+  if(!asked && (emulator->loaded() || fullScreen())) return;
+  string text = {"You have bsnesX ", running, ".\nbsnesX ", Update::latest.c_str(), " is available.\n\nOpen the download page?"};
+  if(MessageDialog(text).setTitle("bsnesX - New version").setAlignment(*this).question() == "Yes") {
+    ShellExecuteW(nullptr, L"open", utf16_t(string{Update::ReleasesPage}), nullptr, nullptr, SW_SHOWNORMAL);
+  }
+  #endif
 }

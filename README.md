@@ -15,6 +15,10 @@ bsnesX is a Windows fork of [bsnes](https://github.com/bsnes-emu/bsnes) with Mir
 * One-second delayed focus return to the main game window.
 * Configurable Miracle Piano window hotkey.
 * Borderless fullscreen with automatically hidden menus revealed at the top mouse edge.
+* Update check: a startup pop-up only when a newer release exists (never during a game), Help > Check for Updates, and a Help setting to turn the startup check off.
+* bsnesX -v / --version prints the version for front ends such as LaunchBox.
+
+The update check makes one HTTPS request to GitHub's releases API when bsnesX starts (or when you choose Check for Updates) and sends nothing but the request itself. Turn it off under Help.
 
 ## Building
 

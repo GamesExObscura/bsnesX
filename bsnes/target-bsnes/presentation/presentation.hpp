@@ -1,6 +1,10 @@
 struct Presentation : Window {
   Application::Namespace tr{"Presentation"};
   auto create() -> void;
+  auto checkForUpdates(bool asked) -> void;
+  auto showUpdateResult(bool asked) -> void;
+  Timer updateTimer;
+  bool updateAsked = false;
 
   enum : uint { RecentGames = 9, QuickStates = 9 };
   enum : uint { StatusHeight = 24 };
@@ -121,6 +125,9 @@ struct Presentation : Window {
     Menu helpMenu{&menuBar};
       MenuItem aboutSameBoy{&helpMenu};
       MenuItem aboutBsnes{&helpMenu};
+      MenuSeparator helpSeparator{&helpMenu};
+      MenuItem checkUpdates{&helpMenu};
+      MenuCheckItem checkUpdatesAtStartup{&helpMenu};
 
   VerticalLayout layout{this};
     HorizontalLayout viewportLayout{&layout, Size{~0, ~0}, 0};
