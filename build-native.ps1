@@ -9,7 +9,7 @@ try {
   $flags = @('-I.', '-I..', '-O2', '-DBUILD_RELEASE', '-fopenmp',
     '-fno-strict-aliasing', '-fwrapv', '-Wno-trigraphs', '-DGB_INTERNAL',
     '-DGB_DISABLE_DEBUGGER', '-DGB_DISABLE_CHEATS', '-D_GNU_SOURCE',
-    ('-DGB_VERSION=\"' + $gbVersion + '\"'), '-DNDEBUG', '-Wno-multichar')
+    ('-DGB_VERSION="' + $gbVersion + '"'), '-DNDEBUG', '-Wno-multichar')
   New-Item -ItemType Directory -Force 'obj-native','out' | Out-Null
   $units = [ordered]@{'hiro-windows'='../hiro/hiro.cpp'; 'ruby'='../ruby/ruby.cpp'}
   foreach($makefile in @('GNUmakefile','sfc/GNUmakefile','gb/GNUmakefile','processor/GNUmakefile','target-bsnes/GNUmakefile')) {
@@ -48,7 +48,7 @@ try {
   $libraries = @('-lkernel32','-luser32','-lgdi32','-ladvapi32','-lole32',
     '-lcomctl32','-lcomdlg32','-luxtheme','-lmsimg32','-lshlwapi','-ldwmapi',
     '-ld3d9','-lddraw','-lopengl32','-ldsound','-luuid','-lavrt','-lwinmm',
-    '-ldinput8','-ldxguid','-lws2_32','-lshell32','-lwinhttp','-lpthread')
+    '-lbcrypt','-ldinput8','-ldxguid','-lws2_32','-lshell32','-lwinhttp','-lpthread')
   & $compiler -o out/bsnesX.exe @objects -fopenmp -mthreads -static -static-libgcc -static-libstdc++ -mwindows @libraries
   if($LASTEXITCODE -ne 0) { throw 'Link failed' }
   Write-Host 'Build succeeded: bsnes/out/bsnesX.exe'

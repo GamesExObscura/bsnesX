@@ -1,6 +1,17 @@
 struct Program : Lock, Emulator::Platform {
   Application::Namespace tr{"Program"};
 
+  //private netplay
+  auto netplayStart(bool host, string address, uint port, string nickname, string passphrase, uint delay) -> bool;
+  auto netplayStop() -> void;
+  auto netplayInLobby() const -> bool;
+  auto netplayPublishGame() -> void;
+  auto netplayBeginGame() -> void;
+  auto netplayStep() -> bool;
+  auto netplayAfterFrame() -> void;
+  auto netplayBusy() const -> bool;
+  auto netplayLocked() -> bool;
+
   //program.cpp
   auto create() -> void;
   auto main() -> void;

@@ -17,7 +17,7 @@
 namespace Update {
 
 //This fork's own version, shown by -v and compared with the newest release.
-inline constexpr const char* Version = "1.0.1";
+inline constexpr const char* Version = "1.2.0";
 
 //Fixed here, not taken from GitHub's reply, so "Open the download page" can
 //only ever open bsnesX's own release page.
@@ -76,7 +76,7 @@ inline auto printVersion() -> void {
 //pre-releases are never "latest", so they never prompt.
 inline auto fetchLatestTag() -> std::string {
   std::string tag;
-  HINTERNET session = WinHttpOpen(L"bsnesX/1.0.1", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+  HINTERNET session = WinHttpOpen(L"bsnesX/1.2.0", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
                                   WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
   if(!session) return tag;
   WinHttpSetTimeouts(session, 5000, 5000, 5000, 5000);

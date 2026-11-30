@@ -8,7 +8,7 @@ ruby.path := ../ruby
 include $(ruby.path)/GNUmakefile
 
 objects += ui-bsnes ui-program ui-input ui-presentation
-objects += ui-settings ui-tools ui-resource ui-miracle
+objects += ui-settings ui-tools ui-resource ui-miracle ui-netplay
 objects := $(objects:%=obj/%.o)
 
 obj/ui-bsnes.o: $(ui)/bsnes.cpp
@@ -19,6 +19,10 @@ obj/ui-settings.o: $(ui)/settings/settings.cpp
 obj/ui-tools.o: $(ui)/tools/tools.cpp
 obj/ui-resource.o: $(ui)/resource/resource.cpp
 obj/ui-miracle.o: $(ui)/miracle/miracle.cpp
+obj/ui-netplay.o: $(ui)/netplay/netplay.cpp
+ifeq ($(platform),windows)
+  options += -lbcrypt
+endif
 
 all: $(hiro.objects) $(ruby.objects) $(objects)
 	$(info Linking out/$(name) ...)

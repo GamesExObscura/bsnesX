@@ -58,6 +58,7 @@ auto Program::loadStateData(string filename) -> vector<uint8_t> {
 }
 
 auto Program::loadState(string filename) -> bool {
+  if(netplayLocked()) return false;
   string prefix = Location::file(filename);
   if(auto memory = loadStateData(filename)) {
     if(filename != "Quick/Undo") saveUndoState();

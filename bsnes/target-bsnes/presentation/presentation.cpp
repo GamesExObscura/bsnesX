@@ -21,6 +21,12 @@ auto Presentation::create() -> void {
   updateDeviceMenu();
   quit.setIcon(Icon::Action::Quit).setText(tr("Quit")).onActivate([&] { program.quit(); });
 
+  netplayMenu.setText("NetPlay");
+  netplayHost.setText("Host Private Room ...").onActivate([&] { netplayWindow.show(true); });
+  netplayJoin.setText("Join Private Room ...").onActivate([&] { netplayWindow.show(false); });
+  netplayStatus.setText("Room Status ...").onActivate([&] { netplayWindow.setVisible().setFocused(); });
+  netplayLeave.setText("Leave Room").onActivate([&] { program.netplayStop(); });
+
   settingsMenu.setText(tr("Settings"));
   sizeMenu.setIcon(Icon::Emblem::Image).setText("Size");
   updateSizeMenu();

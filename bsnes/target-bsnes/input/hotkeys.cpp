@@ -180,6 +180,7 @@ auto InputManager::pollHotkeys() -> void {
   if(!program.focused()) return;
 
   for(auto& hotkey : hotkeys) {
+    if(program.netplayBusy() && hotkey.name != "Toggle Fullscreen" && hotkey.name != "Toggle Pseudo-Fullscreen" && hotkey.name != "Toggle Mute" && hotkey.name != "Capture Screenshot") continue;
     auto state = hotkey.poll();
     if(hotkey.state == 0 && state == 1 && hotkey.press) hotkey.press();
     if(hotkey.state == 1 && state == 0 && hotkey.release) hotkey.release();

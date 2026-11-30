@@ -264,6 +264,10 @@ auto Program::audioFrame(const double* samples, uint channels) -> void {
 
 auto Program::inputPoll(uint port, uint device, uint input) -> int16 {
   int16 value = 0;
+  if(netplayBusy()) {
+    if(port < 2 && device == 1 && input < 12) return (privateRoom.inputs[port] >> input) & 1;
+    return 0;
+  }
   if(focused() || inputSettings.allowInput().checked()) {
     inputManager.poll();
     if(auto mapping = inputManager.mapping(port, device, input)) {

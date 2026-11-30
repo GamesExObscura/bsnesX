@@ -35,6 +35,11 @@ struct Presentation : Window {
       Menu expansionPort{&systemMenu};
       MenuSeparator quitSeparator{&systemMenu};
       MenuItem quit{&systemMenu};
+    Menu netplayMenu{&menuBar};
+      MenuItem netplayHost{&netplayMenu};
+      MenuItem netplayJoin{&netplayMenu};
+      MenuItem netplayStatus{&netplayMenu};
+      MenuItem netplayLeave{&netplayMenu};
     Menu settingsMenu{&menuBar};
       Menu sizeMenu{&settingsMenu};
       Group sizeGroup;

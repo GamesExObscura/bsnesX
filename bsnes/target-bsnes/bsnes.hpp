@@ -21,6 +21,7 @@ extern unique_pointer<Emulator::Interface> emulator;
 #include <nall/hash/crc16.hpp>
 
 #include "update/update.hpp"
+#include "netplay/window.hpp"
 #include "program/program.hpp"
 #include "input/input.hpp"
 #include "miracle/miracle.hpp"

@@ -1,4 +1,5 @@
 #include "../bsnes.hpp"
+#include "../netplay/integration.cpp"
 #include "platform.cpp"
 #include "game.cpp"
 #include "game-pak.cpp"
@@ -21,6 +22,7 @@ auto Program::create() -> void {
   Emulator::platform = this;
 
   presentation.create();
+  netplayWindow.create();
   presentation.setVisible();
   presentation.viewport.setFocused();
 
@@ -72,6 +74,7 @@ auto Program::create() -> void {
     toggleVideoFullScreen();
   }
   Application::onMain({&Program::main, this});
+
 }
 
 auto Program::main() -> void {
@@ -88,6 +91,12 @@ auto Program::main() -> void {
 
   static bool previouslyInactive = true;
   bool currentlyInactive = inactive();
+  if(netplayBusy()) {
+    if(!netplayStep()) { audio.clear(); usleep(1000); return; }
+    emulator->run();
+    netplayAfterFrame();
+    return;
+  }
 
   // check if emulator has transitioned from active to inactive or vice versa
   if(previouslyInactive != currentlyInactive) {
@@ -129,6 +138,7 @@ auto Program::main() -> void {
 }
 
 auto Program::quit() -> void {
+  netplayStop();
   //make closing the program feel more responsive
   presentation.setVisible(false);
   Application::processEvents();

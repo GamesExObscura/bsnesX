@@ -1,4 +1,5 @@
 auto Program::load() -> void {
+  if(netplayBusy() && !netplayInLobby()) {netplayLocked();return;}
   unload();
 
   emulator->configure("System/Serialization/Method", settings.emulator.serialization.method);
@@ -79,6 +80,7 @@ auto Program::load() -> void {
   updateVideoEffects();
   updateAudioEffects();
   updateAudioFrequency();
+  if(netplayBusy()) netplayPublishGame();
 }
 
 auto Program::loadFile(string location) -> vector<uint8_t> {
@@ -301,6 +303,7 @@ auto Program::save() -> void {
 }
 
 auto Program::reset() -> void {
+  if(netplayLocked()) return;
   if(!emulator->loaded()) return;
   rewindReset();  //don't allow rewinding past a reset point
   hackCompatibility();
@@ -309,6 +312,7 @@ auto Program::reset() -> void {
 }
 
 auto Program::power() -> void {
+  if(netplayLocked()) return;
   if(!emulator->loaded()) return;
   rewindReset();
   hackCompatibility();
@@ -317,6 +321,12 @@ auto Program::power() -> void {
 }
 
 auto Program::unload() -> void {
+  if(!netplayInLobby()) netplayStop();
+  else {
+    privateRoom.session.publish_game(0,false);
+    if(privateRoom.devicesChanged) for(uint i=0;i<2;++i)emulator->connect(i,privateRoom.savedDevices[i]);
+    privateRoom.devicesChanged=false;privateRoom.initialState.clear();
+  }
   if(!emulator->loaded()) return;
   //todo: video.clear() is not working on macOS/OpenGL 3.2
   if(auto [output, length] = video.acquire(1, 1); output) {
